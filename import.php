@@ -45,8 +45,8 @@ $comment_import = function ($data, $ins) {
     }
 };
 
-// insert($postsUrl, $postsSql, $post_import);
-// insert($commentsUrl, $commentsSql, $comment_import);
+insert($postsUrl, $postsSql, $post_import);
+insert($commentsUrl, $commentsSql, $comment_import);
 
 $postCount = $GLOBALS['connection']->query("SELECT COUNT(*) FROM posts")->fetchColumn();
 $commentCount = $GLOBALS['connection']->query("SELECT COUNT(*) FROM comments")->fetchColumn();

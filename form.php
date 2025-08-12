@@ -3,10 +3,7 @@
 require "config.php";
 require "DbConnection.php";
 
-$connection = null;
-
-$db_connection = new DbConncetion();
-$connection = $db_connection->getConnection();
+$connection = DbConncetion::getConnection();;
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['query'])) {
     $query = trim($_POST['query']);
@@ -23,9 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['query'])) {
     
     exit;
 }
-
-$result = null
-
 ?>
 
 <!DOCTYPE html>

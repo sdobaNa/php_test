@@ -3,8 +3,7 @@
 require "config.php";
 require "DbConnection.php";
 
-$db_connection = new DbConncetion();
-$connection = $db_connection->getConnection();
+$connection = DbConncetion::getConnection();
 
 $postsUrl = "https://jsonplaceholder.typicode.com/posts";
 $commentsUrl = "https://jsonplaceholder.typicode.com/comments";
@@ -51,7 +50,7 @@ insert($commentsUrl, $commentsSql, $comment_import);
 $postCount = $GLOBALS['connection']->query("SELECT COUNT(*) FROM posts")->fetchColumn();
 $commentCount = $GLOBALS['connection']->query("SELECT COUNT(*) FROM comments")->fetchColumn();
 
-print("Загружно $postCount ззаписей и $commentCount комментариев");
+print("Загружно $postCount записей и $commentCount комментариев");
 print PHP_EOL;
 
 function insert($url, $query, $insert_function)
